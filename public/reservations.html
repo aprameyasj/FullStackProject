@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <section class="header">
+        <div class="flex">
+            <a href="/"><img class="logo" src="images/logo.png" style="width: auto; height: 200px;" alt="Logo"></a>
+            <a href="/" class="logo">HEAVENLY HAVENS</a>
+        </div>
+    </section>
+
+    <section class="reservation">
+        <form id="reservationForm">
+            <h3>MAKE YOUR RESERVATION</h3>
+            <div class="flex">
+                <div class="box">
+                    <p>Location <span>*</span></p>
+                    <select name="location" class="input" required>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Bengaluru">Bengaluru</option>
+                    </select>
+                </div>
+                <div class="box">
+                    <p>Check-in Date <span>*</span></p>
+                    <input type="date" name="checkIn" class="input" required>
+                </div>
+                <div class="box">
+                    <p>Check-out Date <span>*</span></p>
+                    <input type="date" name="checkOut" class="input" required>
+                </div>
+                <div class="box">
+                    <p>Number of Rooms <span>*</span></p>
+                    <input type="number" name="rooms" class="input" min="1" required>
+                </div>
+                <div class="box">
+                    <p>Name <span>*</span></p>
+                    <input type="text" name="name" class="input" placeholder="Your Name" required>
+                </div>
+                <div class="box">
+                    <p>Contact <span>*</span></p>
+                    <input type="text" name="contact" class="input" placeholder="Your Contact Number" required>
+                </div>
+                <div class="box">
+                    <p>Email <span>*</span></p>
+                    <input type="email" name="email" class="input" placeholder="Your Email" required>
+                </div>
+                <div class="box">
+                    <p>Aadhar <span>*</span></p>
+                    <input type="text" name="aadhar" class="input" placeholder="123456789012" required>
+                </div>
+            </div>
+            <button type="submit" class="btn">Reserve Now</button>
+        </form>
+    </section>
+
+    <script>
+        const reservationForm = document.getElementById('reservationForm');
+        if (reservationForm) {
+            reservationForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const formData = new FormData(e.target);
+                const data = {
+                    location: formData.get('location'),
+                    checkIn: formData.get('checkIn'),
+                    checkOut: formData.get('checkOut'),
+                    rooms: Number(formData.get('rooms')),
+                    name: formData.get('name'),
+                    contact: formData.get('contact'),
+                    email: formData.get('email'),
+                    aadhar:formData.get('aadhar')
+                };
+
+                try {
+                    const response = await fetch('http://localhost:3000/api/reservations', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data),
+                    });
+
+                    const result = await response.json();
+
+                    if (!response.ok || !result.success) {
+                        alert(result.message || 'Reservation failed. Please try again.');
+                        return;
+                    }
+
+                    // Store reservation data in sessionStorage
+                    sessionStorage.setItem("reservationData", JSON.stringify(data));
+
+                    // Redirect to payment page
+                    window.location.href = '/payment.html';
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('An error occurred while making the reservation.');
+                }
+            });
+        } else {
+            console.error('Reservation form not found in the DOM!');
+        }
+    </script>
+</body>
+</html>

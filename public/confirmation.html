@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <section class="header">
+        <div class="flex">
+            <a href="/"><img class="logo" src="images/logo.png" style="width: auto; height: 200px;" alt="Logo"></a>
+            <a href="/" class="logo">HEAVENLY HAVENS</a>
+        </div>
+    </section>
+
+    <section class="confirmation">
+        <h3>Booking Details</h3>
+        <div id="bookingDetails"></div>
+        <button class="btn" id="homeButton">Back to Home</button>
+    </section>
+
+    <script>
+        // Retrieve reservation data from sessionStorage
+        function loadBookingDetails() {
+            const reservationData = sessionStorage.getItem('reservationData');
+
+            if (!reservationData) {
+                // Display message if no data is found
+                document.getElementById('bookingDetails').innerHTML = '<p>No booking information found.</p>';
+                return;
+            }
+
+            // Parse the reservation data
+            const data = JSON.parse(reservationData);
+
+            // Display the booking details
+            document.getElementById('bookingDetails').innerHTML = `
+                <p><strong>Location:</strong> ${data.location}</p>
+                <p><strong>Check-in Date:</strong> ${new Date(data.checkIn).toLocaleDateString()}</p>
+                <p><strong>Check-out Date:</strong> ${new Date(data.checkOut).toLocaleDateString()}</p>
+                <p><strong>Rooms:</strong> ${data.rooms}</p>
+                <p><strong>Name:</strong> ${data.name}</p>
+                <p><strong>Contact:</strong> ${data.contact}</p>
+                <p><strong>Email:</strong> ${data.email}</p>
+                <p><strong>Aadhar:</strong>${data.aadhar}</p>
+            `;
+        }
+
+        // Redirect to home page on button click
+        document.getElementById('homeButton').addEventListener('click', () => {
+            window.location.href = '/';
+        });
+
+        // Load booking details on page load
+        document.addEventListener('DOMContentLoaded', loadBookingDetails);
+    </script>
+</body>
+</html>
